@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
 import { Link } from "@/components/ui/link";
@@ -11,6 +11,8 @@ function CategoriesInner() {
   const pathname = usePathname();
   const params = useSearchParams();
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const isProduct = pathname.startsWith("/products/");
   const active = pathname === "/" ? (params.get("tab") ?? "ALL") : null;
   return (
     <>
@@ -26,19 +28,30 @@ function CategoriesInner() {
           className="inline-block h-5 aspect-[208/196] bg-current [mask-image:url(/xx-mark.png)] [mask-size:contain] [mask-repeat:no-repeat] [mask-position:center]"
         />
       </Link>
-      <button
-        type="button"
-        aria-label={open ? "Close categories" : "Open categories"}
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-        className="flex size-8 shrink-0 items-center justify-center text-2xl font-light leading-none"
-      >
-        <span
-          className={`inline-block transition-transform duration-300 ${open ? "rotate-45" : ""}`}
+      {isProduct ? (
+        <button
+          type="button"
+          aria-label="Back"
+          onClick={() => router.back()}
+          className="flex size-8 shrink-0 cursor-pointer items-center justify-center text-xl font-light leading-none"
         >
-          +
-        </span>
-      </button>
+          <span aria-hidden="true">‹</span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          aria-label={open ? "Close categories" : "Open categories"}
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+          className="flex size-8 shrink-0 items-center justify-center text-2xl font-light leading-none"
+        >
+          <span
+            className={`inline-block transition-transform duration-300 ${open ? "rotate-45" : ""}`}
+          >
+            +
+          </span>
+        </button>
+      )}
       <div
         className={`flex items-center justify-start gap-3 overflow-hidden transition-all duration-300 md:gap-8 ${
           open
