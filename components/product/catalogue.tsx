@@ -57,6 +57,7 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
               <Link
                 key={`${tab}-${product.id}`}
                 href={`/products/${product.handle}`}
+                prefetch={true}
                 className="grid gap-3"
               >
                 {src ? (
