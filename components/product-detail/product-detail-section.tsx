@@ -108,79 +108,6 @@ export function ProductMediaShell({ handle }: { handle: string }) {
   );
 }
 
-function ProductMediaArea({
-  product,
-  selectedOptionsPromise,
-}: {
-  product: ProductDetails;
-  selectedOptionsPromise: Promise<SelectedOptions>;
-}) {
-  if (!hasColorImagePartitioning(product.options)) {
-    return (
-      <ProductMedia
-        otherImages={product.images}
-        videos={product.videos}
-        title={product.title}
-        className="lg:col-span-6"
-      />
-    );
-  }
-
-  return (
-    <ProductMedia
-      otherImages={getSharedImages(product.images, product.options)}
-      videos={product.videos}
-      title={product.title}
-      className="lg:col-span-6"
-      desktopSlot={
-        // Color image is the LCP slot; a pulsing skeleton flashes harder than an empty image canvas.
-        <Suspense fallback={<div className="aspect-square w-full" />}>
-          <ResolvedColorImageGrid
-            product={product}
-            selectedOptionsPromise={selectedOptionsPromise}
-          />
-        </Suspense>
-      }
-      mobileSlot={
-        <Suspense
-          fallback={
-            <div className="relative shrink-0 w-full snap-start snap-always overflow-hidden aspect-square" />
-          }
-        >
-          <ResolvedColorImageCarousel
-            product={product}
-            selectedOptionsPromise={selectedOptionsPromise}
-          />
-        </Suspense>
-      }
-    />
-  );
-}
-
-async function ResolvedColorImageGrid({
-  product,
-  selectedOptionsPromise,
-}: {
-  product: ProductDetails;
-  selectedOptionsPromise: Promise<SelectedOptions>;
-}) {
-  const image = getSelectedColorImage(product, await selectedOptionsPromise);
-  if (!image) return null;
-  return <ColorImageGrid images={[image]} title={product.title} />;
-}
-
-async function ResolvedColorImageCarousel({
-  product,
-  selectedOptionsPromise,
-}: {
-  product: ProductDetails;
-  selectedOptionsPromise: Promise<SelectedOptions>;
-}) {
-  const image = getSelectedColorImage(product, await selectedOptionsPromise);
-  if (!image) return null;
-  return <ColorImageCarouselItems images={[image]} title={product.title} />;
-}
-
 function ProductInfoArea({
   product,
   variantPromise,
@@ -448,9 +375,8 @@ function BuyButtonsFallback({
 
 export function ProductDetailSkeleton() {
   return (
-    <div aria-busy="true" className="grid gap-10 lg:grid-cols-10 lg:items-start lg:gap-5">
-      <div className="aspect-square bg-black lg:sticky lg:top-0 lg:col-span-7 lg:aspect-auto lg:h-screen" />
-      <div className="grid gap-8 lg:sticky lg:top-20 lg:col-span-3">
+    <div aria-busy="true" className="grid gap-8 lg:sticky lg:top-20 lg:col-span-3">
+      <div className="grid gap-8">
         <div className="grid gap-10">
           <div>
             <Skeleton className="h-5 w-3/4 rounded-none" />

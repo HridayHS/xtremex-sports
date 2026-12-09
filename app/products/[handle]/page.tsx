@@ -26,11 +26,9 @@ import {
   toSelectedOptionList,
 } from "@/lib/product";
 import { getProduct } from "@/lib/product/server";
-import { type SelectedOptions } from "@/lib/product/types";
 import type { ProductVariant } from "@/lib/product/types";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 import { fetchProductVariant } from "@/lib/shopify/operations/products/server";
-import { PLACEHOLDER_HANDLE } from "@/lib/static-params";
 
 async function buildProductMetadata(
   handle: string,
@@ -84,7 +82,6 @@ export async function generateMetadata({
   searchParams,
 }: PageProps<"/products/[handle]">): Promise<Metadata> {
   const { handle } = await params;
-  if (handle === PLACEHOLDER_HANDLE) return {};
   return buildProductMetadata(handle, (await searchParams) ?? {});
 }
 
@@ -131,7 +128,6 @@ async function ProductPageContent({
   searchParams,
 }: Pick<PageProps<"/products/[handle]">, "params" | "searchParams">) {
   const { handle } = await params;
-  if (handle === PLACEHOLDER_HANDLE) notFound();
   const product = await getProduct({
     handle,
   });
