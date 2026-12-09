@@ -14,6 +14,7 @@ import { Container } from "@/components/ui/container";
 import { Page } from "@/components/ui/page";
 import { Sections } from "@/components/ui/sections";
 import { shopConfig } from "@/lib/config";
+import { CUSTOM_IMAGES } from "@/lib/custom-images";
 import {
   buildProductUrl,
   defaultSelectedOptions,
@@ -24,7 +25,7 @@ import {
   parseSelectedOptions,
   toSelectedOptionList,
 } from "@/lib/product";
-import { getProduct, getSearchIndexProducts } from "@/lib/product/server";
+import { getProduct } from "@/lib/product/server";
 import { type SelectedOptions } from "@/lib/product/types";
 import type { ProductVariant } from "@/lib/product/types";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
@@ -74,14 +75,8 @@ async function buildProductMetadata(
   };
 }
 
-export async function generateStaticParams() {
-  try {
-    const { products } = await getSearchIndexProducts({ limit: 1 });
-    const first = products[0];
-    return [{ handle: first ? first.handle : PLACEHOLDER_HANDLE }];
-  } catch {
-    return [{ handle: PLACEHOLDER_HANDLE }];
-  }
+export function generateStaticParams() {
+  return Object.keys(CUSTOM_IMAGES).map((handle) => ({ handle }));
 }
 
 export async function generateMetadata({
@@ -93,24 +88,41 @@ export async function generateMetadata({
   return buildProductMetadata(handle, (await searchParams) ?? {});
 }
 
-export default async function ProductPage({
-  params,
-  searchParams,
-}: PageProps<"/products/[handle]">) {
-  const { handle } = await params;
+export default function ProductPage({ params, searchParams }: PageProps<"/products/[handle]">) {
   return (
     <Page className="pt-0">
       <Container className="bg-background">
         <Sections>
-          <div className="grid gap-10 lg:grid-cols-10 lg:items-start lg:gap-5">
-            <ProductMediaShell handle={handle} />
-            <Suspense fallback={<ProductDetailSkeleton />}>
-              <ProductPageContent params={params} searchParams={searchParams} />
-            </Suspense>
-          </div>
+          <Suspense
+            fallback={
+              <div aria-busy="true" className="grid gap-10 lg:grid-cols-10 lg:items-start lg:gap-5">
+                <div className="lg:sticky lg:top-0 lg:col-span-7 lg:flex lg:h-screen lg:items-center lg:justify-center">
+                  <div className="aspect-[5/4] w-full bg-black lg:max-w-[calc(82vh*5/4)]" />
+                </div>
+                <ProductDetailSkeleton />
+              </div>
+            }
+          >
+            <ProductShell params={params} searchParams={searchParams} />
+          </Suspense>
         </Sections>
       </Container>
     </Page>
+  );
+}
+
+async function ProductShell({
+  params,
+  searchParams,
+}: Pick<PageProps<"/products/[handle]">, "params" | "searchParams">) {
+  const { handle } = await params;
+  return (
+    <div className="grid gap-10 lg:grid-cols-10 lg:items-start lg:gap-5">
+      <ProductMediaShell handle={handle} />
+      <Suspense fallback={<ProductDetailSkeleton />}>
+        <ProductPageContent params={params} searchParams={searchParams} />
+      </Suspense>
+    </div>
   );
 }
 
