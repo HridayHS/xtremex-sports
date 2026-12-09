@@ -14,6 +14,18 @@ function CategoriesInner() {
   const active = pathname === "/" ? (params.get("tab") ?? "ALL") : null;
   return (
     <>
+      <Link
+        className={`absolute left-1/2 top-5 flex -translate-x-1/2 items-center shrink-0 transition-opacity duration-300 md:top-1/2 md:-translate-y-1/2 ${
+          open ? "pointer-events-none opacity-0 md:pointer-events-auto md:opacity-100" : "opacity-100"
+        }`}
+        href="/"
+        aria-label="XTREMEX Sports"
+      >
+        <span
+          aria-hidden="true"
+          className="inline-block h-5 aspect-[208/196] bg-current [mask-image:url(/xx-mark.png)] [mask-size:contain] [mask-repeat:no-repeat] [mask-position:center]"
+        />
+      </Link>
       <button
         type="button"
         aria-label={open ? "Close categories" : "Open categories"}
@@ -28,10 +40,10 @@ function CategoriesInner() {
         </span>
       </button>
       <div
-        className={`order-3 flex w-full items-center justify-center gap-6 overflow-hidden transition-all duration-300 md:order-none md:w-auto md:justify-start md:gap-8 ${
+        className={`flex items-center justify-start gap-3 overflow-hidden transition-all duration-300 md:gap-8 ${
           open
-            ? "max-h-12 pb-3 opacity-100 md:max-h-none md:max-w-[420px] md:pb-0"
-            : "pointer-events-none max-h-0 pb-0 opacity-0 md:max-h-none md:max-w-0"
+            ? "max-w-[300px] opacity-100 md:max-w-[420px]"
+            : "pointer-events-none max-w-0 opacity-0"
         }`}
       >
         {CATEGORIES.map((name) => (
@@ -40,8 +52,8 @@ function CategoriesInner() {
             href={`/?tab=${name}`}
             className={
               active === name
-                ? "whitespace-nowrap text-[11px] font-semibold tracking-[0.2em] text-foreground md:text-xs"
-                : "whitespace-nowrap text-[11px] tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground md:text-xs"
+                ? "whitespace-nowrap text-[10px] font-semibold tracking-[0.12em] md:tracking-[0.2em] text-foreground md:text-xs"
+                : "whitespace-nowrap text-[10px] tracking-[0.12em] md:tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground md:text-xs"
             }
           >
             {name}
