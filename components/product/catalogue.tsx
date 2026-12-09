@@ -12,7 +12,7 @@ export interface CatalogueProduct {
   title: string;
 }
 
-const TABS = ["BELTS", "GUARDS", "GLOVES"] as const;
+const TABS = ["ALL", "BELTS", "GUARDS", "GLOVES"] as const;
 type Tab = (typeof TABS)[number];
 
 const BELT_HANDLES = new Set([
@@ -43,7 +43,7 @@ const CUSTOM_IMAGES: Record<string, string> = {
   "xtremex-thunder-shin-instep-guard": "/images/products/xtremex-thunder-shin-instep-guard.png",
 };
 
-function categoryOf(product: CatalogueProduct): Tab | null {
+function categoryOf(product: CatalogueProduct): Exclude<Tab, "ALL"> | null {
   if (BELT_HANDLES.has(product.handle)) return "BELTS";
   const text = `${product.handle} ${product.title}`.toLowerCase();
   if (text.includes("guard")) return "GUARDS";
@@ -60,7 +60,7 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
   const order: Record<string, number> = { BELTS: 0, GUARDS: 1, GLOVES: 2 };
   const visible = products
     .filter(
-      (product) => categoryOf(product) !== null && categoryOf(product) === tab,
+      (product) => categoryOf(product) !== null && (tab === "ALL" || categoryOf(product) === tab),
     )
     .sort((a, b) => (order[categoryOf(a) ?? ""] ?? 9) - (order[categoryOf(b) ?? ""] ?? 9));
   return (
