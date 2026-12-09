@@ -36,7 +36,7 @@ function categoryOf(product: CatalogueProduct): Exclude<Tab, "ALL"> | null {
 export function Catalogue({ products }: { products: CatalogueProduct[] }) {
   const params = useSearchParams();
   const requested = params.get("tab");
-  const tab: Tab = TABS.includes(requested as Tab) ? (requested as Tab) : "BELTS";
+  const tab: Tab = TABS.includes(requested as Tab) ? (requested as Tab) : "ALL";
   const order: Record<string, number> = { BELTS: 0, GUARDS: 1, GLOVES: 2 };
   const visible = products
     .filter(
