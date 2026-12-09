@@ -43,13 +43,13 @@ export const shopConfig = {
       isEnabled: true,
     },
     complementaryProducts: {
-      isEnabled: true,
+      isEnabled: false,
     },
     quantityPicker: {
       isEnabled: true,
     },
     relatedProducts: {
-      isEnabled: true,
+      isEnabled: false,
     },
   },
   redirects: {
