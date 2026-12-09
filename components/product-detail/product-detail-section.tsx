@@ -98,7 +98,7 @@ function ProductMediaArea({
 }) {
   const customImage = CUSTOM_IMAGES[product.handle];
   return (
-    <div className="lg:col-span-6">
+    <div className="lg:sticky lg:top-0 lg:col-span-6 lg:flex lg:h-screen lg:items-center lg:justify-center">
       {customImage ? (
         <Image
           src={customImage}
@@ -107,7 +107,7 @@ function ProductMediaArea({
           height={1200}
           sizes="100vw"
           loading="eager"
-          className="aspect-square w-full bg-black object-contain p-10 lg:p-24"
+          className="rise-in aspect-square w-full bg-black object-contain p-8 lg:aspect-auto lg:max-h-[82vh] lg:w-auto lg:max-w-full lg:p-0"
         />
       ) : (
         <div className="aspect-square w-full bg-black" />
