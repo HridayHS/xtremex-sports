@@ -1,5 +1,4 @@
 import { PredictiveSearchProvider } from "@shopify/hydrogen/react";
-import { Instrument_Serif } from "next/font/google";
 import { Suspense } from "react";
 
 import { Container } from "@/components/ui/container";
@@ -11,8 +10,6 @@ import { CartIcon, CartIconFallback } from "./cart";
 import { NavCategories } from "./categories";
 import { SearchModal } from "./search-modal";
 
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic" });
-
 export function Nav() {
   return (
     <nav
@@ -20,19 +17,15 @@ export function Nav() {
       id="nav-outer"
     >
       <Container className="relative flex min-h-16 flex-wrap items-center gap-2.5 md:h-16 md:flex-nowrap md:gap-5">
-        <Link className="flex items-center gap-2.5 shrink-0" href="/">
+        <Link
+          className="absolute left-1/2 flex -translate-x-1/2 items-center shrink-0"
+          href="/"
+          aria-label="XTREMEX Sports"
+        >
           <span
             aria-hidden="true"
-            className="inline-block h-6 aspect-[208/196] bg-current [mask-image:url(/xx-mark.png)] [mask-size:contain] [mask-repeat:no-repeat] [mask-position:center]"
+            className="inline-block h-5 aspect-[208/196] bg-current [mask-image:url(/xx-mark.png)] [mask-size:contain] [mask-repeat:no-repeat] [mask-position:center]"
           />
-          <span className="text-sm font-medium leading-4 tracking-[0.3em]">
-            {shopConfig.site.name}
-          </span>
-          <span
-            className={`${serif.className} ml-0 text-sm leading-4 text-muted-foreground md:text-base`}
-          >
-            Sports
-          </span>
         </Link>
 
         <NavCategories />
