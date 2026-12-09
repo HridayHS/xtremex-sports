@@ -12,8 +12,16 @@ export interface CatalogueProduct {
   title: string;
 }
 
-const TABS = ["ALL", "BELTS", "GUARDS", "GLOVES"] as const;
+const TABS = ["BELTS", "GUARDS", "GLOVES"] as const;
 type Tab = (typeof TABS)[number];
+
+const BELT_HANDLES = new Set([
+  "gamma-rage-unleashed",
+  "inferno-blade-requiem",
+  "solar-dragon-awakening",
+  "storm-dragon-ascension",
+  "void-lightning-dominion",
+]);
 
 const CUSTOM_IMAGES: Record<string, string> = {
   "gamma-rage-unleashed": "/images/belts/gamma.png",
@@ -35,10 +43,9 @@ const CUSTOM_IMAGES: Record<string, string> = {
   "xtremex-thunder-shin-instep-guard": "/images/products/xtremex-thunder-shin-instep-guard.png",
 };
 
-function categoryOf(product: CatalogueProduct): Exclude<Tab, "ALL"> | null {
-  if (product.handle in CUSTOM_IMAGES) return "BELTS";
+function categoryOf(product: CatalogueProduct): Tab | null {
+  if (BELT_HANDLES.has(product.handle)) return "BELTS";
   const text = `${product.handle} ${product.title}`.toLowerCase();
-  if (text.includes("belt")) return "BELTS";
   if (text.includes("guard")) return "GUARDS";
   if (text.includes("glove")) return "GLOVES";
   return null;
@@ -49,11 +56,11 @@ function shortName(title: string): string {
 }
 
 export function Catalogue({ products }: { products: CatalogueProduct[] }) {
-  const [tab, setTab] = useState<Tab>("ALL");
+  const [tab, setTab] = useState<Tab>("BELTS");
   const order: Record<string, number> = { BELTS: 0, GUARDS: 1, GLOVES: 2 };
   const visible = products
     .filter(
-      (product) => categoryOf(product) !== null && (tab === "ALL" || categoryOf(product) === tab),
+      (product) => categoryOf(product) !== null && categoryOf(product) === tab,
     )
     .sort((a, b) => (order[categoryOf(a) ?? ""] ?? 9) - (order[categoryOf(b) ?? ""] ?? 9));
   return (
