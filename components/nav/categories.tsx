@@ -32,7 +32,7 @@ function CategoriesInner() {
         <button
           type="button"
           aria-label="Back"
-          onClick={() => router.back()}
+          onClick={() => router.push("/")} 
           className="flex size-8 shrink-0 cursor-pointer items-center justify-center text-xl font-light leading-none"
         >
           <span aria-hidden="true">‹</span>
