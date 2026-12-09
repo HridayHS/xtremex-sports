@@ -230,7 +230,7 @@ export function BuyButtons({
           {isBuyingNow ? (
             <Loader2 className="size-4 animate-spin" />
           ) : (
-            <span className="text-sm font-medium uppercase tracking-[0.15em]">Buy Now</span>
+            <span className="text-xs font-medium uppercase tracking-[0.15em]">Buy Now</span>
           )}
         </a>
       ) : null}
