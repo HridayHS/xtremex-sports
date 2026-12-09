@@ -25,7 +25,7 @@ export function Nav() {
             {shopConfig.site.name}
           </span>
           <span
-            className={`${serif.className} ml-2 text-sm leading-4 text-muted-foreground md:text-base`}
+            className={`${serif.className} ml-0 text-sm leading-4 text-muted-foreground md:text-base`}
           >
             Sports
           </span>
