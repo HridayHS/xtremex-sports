@@ -2,11 +2,12 @@
 
 import { getShopPayButtonUrl } from "@shopify/hydrogen";
 import { cn } from "cn";
-import { Loader2, MinusIcon, PlusIcon } from "lucide-react";
+import { Loader2, MinusIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 
-import { useCartDrawer } from "@/components/cart/context";
+import { CartLineForm } from "@/components/cart/line-form";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/lib/cart/client";
 import { formatPrice } from "@/lib/money";
 import type { Money } from "@/lib/money/types";
 import { getProductPurchaseOptions } from "@/lib/product";
@@ -36,7 +37,8 @@ export function BuyButtons({
   const [purchaseOption, setPurchaseOption] = useState("");
   const { plans, selectedPlan } = getProductPurchaseOptions(selectedVariant, purchaseOption);
   const missingRequiredPlan = Boolean(selectedVariant?.requiresSellingPlan && !selectedPlan);
-  const { openOverlay } = useCartDrawer();
+  const cartLines = useCart((state) => state.data.lines.nodes);
+  const cartLine = cartLines.find((line) => line.merchandise?.id === selectedVariant?.id);
 
   useEffect(() => {
     const handlePageShow = (e: PageTransitionEvent) => {
@@ -63,6 +65,52 @@ export function BuyButtons({
     if (isOutOfStock) return "Out of Stock";
     return "Add to Cart";
   };
+  if (cartLine && cartLine.quantity > 0) {
+    return (
+      <div className="flex flex-row-reverse gap-2.5">
+        <CartLineForm
+          lineId={cartLine.id}
+          className="flex h-12 min-w-40 flex-1 items-stretch bg-foreground text-background"
+        >
+          {(lineRegister) => (
+            <>
+              <button
+                {...lineRegister("remove")}
+                type="submit"
+                aria-label="Remove from cart"
+                className="flex w-12 cursor-pointer items-center justify-center"
+              >
+                <Trash2Icon className="size-4" />
+              </button>
+              <span
+                aria-live="polite"
+                className="flex flex-1 items-center justify-center text-xs uppercase tracking-[0.15em]"
+              >
+                {cartLine.quantity} in cart
+              </span>
+              <button
+                {...lineRegister("increase")}
+                type="submit"
+                aria-label="Add one more"
+                className="flex w-12 cursor-pointer items-center justify-center"
+              >
+                <PlusIcon className="size-4" />
+              </button>
+            </>
+          )}
+        </CartLineForm>
+        {buyWithShop && !selectedPlan && !selectedVariant.requiresSellingPlan ? (
+          <a
+            href={buyNowUrl ?? undefined}
+            aria-label="Buy now"
+            className="flex h-12 min-w-40 flex-1 items-center justify-center border border-border text-xs uppercase tracking-[0.15em]"
+          >
+            Buy now
+          </a>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <form
       {...formProps({
@@ -78,7 +126,6 @@ export function BuyButtons({
             return;
           }
           onAddToCart?.();
-          openOverlay();
         },
       })}
       className="flex flex-row-reverse gap-2.5"

@@ -167,5 +167,29 @@
 }
 
 ::view-transition-group(.morph) {
-  animation-duration: 400ms;
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(root) {
+  mix-blend-mode: plus-lighter;
+}
+
+::view-transition-new(root) {
+  mix-blend-mode: plus-lighter;
+}
+
+::view-transition-group(storefront-nav) {
+  z-index: 40;
+  animation: none;
+}
+
+::view-transition-old(storefront-nav) {
+  opacity: 0;
+  animation: none;
+}
+
+::view-transition-new(storefront-nav) {
+  mix-blend-mode: normal;
+  animation: none;
 }
