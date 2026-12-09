@@ -158,7 +158,7 @@ export function BuyButtons({
       <input type="hidden" name="sellingPlanId" value={selectedPlan?.sellingPlan.id ?? ""} />
       <input type="hidden" {...register("merchandiseId", {})} />
       <input type="hidden" {...register("quantity", { value: quantity })} />
-      <div className="flex flex-1 flex-wrap gap-2.5">
+      <div className="flex min-w-0 flex-1 basis-0 flex-wrap gap-2.5">
         {quantityPicker ? (
           <div
             aria-label="Item quantity"
@@ -202,7 +202,7 @@ export function BuyButtons({
             missingRequiredPlan ||
             pending
           }
-          className="h-12 min-w-40 flex-1 rounded-none uppercase tracking-[0.15em] text-xs justify-center data-[selection-unresolved=true]:disabled:opacity-100"
+          className="h-12 min-w-0 flex-1 basis-0 rounded-none uppercase tracking-[0.15em] text-xs justify-center data-[selection-unresolved=true]:disabled:opacity-100"
         >
           {getButtonText()}
         </Button>
@@ -213,7 +213,7 @@ export function BuyButtons({
           aria-disabled={buyNowUrl ? undefined : true}
           aria-label="Buy now"
           className={cn(
-            "flex h-12 flex-1 cursor-pointer items-center justify-center rounded-none border border-border bg-transparent px-4 text-foreground transition-colors hover:border-foreground aria-busy:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[selection-unresolved=true]:aria-disabled:opacity-100",
+            "flex h-12 min-w-0 flex-1 basis-0 cursor-pointer items-center justify-center rounded-none border border-border bg-transparent px-4 text-foreground transition-colors hover:border-foreground aria-busy:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[selection-unresolved=true]:aria-disabled:opacity-100",
             !availableForSale && "invisible",
           )}
           data-selection-unresolved={isSelectionUnresolved}
