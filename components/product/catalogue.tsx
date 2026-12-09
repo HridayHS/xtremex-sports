@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { ViewTransition } from "react";
 
 import { Link } from "@/components/ui/link";
 import { CUSTOM_IMAGES } from "@/lib/custom-images";
@@ -56,6 +57,7 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
             return (
               <Link key={`${tab}-${product.id}`} href={`/products/${product.handle}`} className="rise-in grid gap-3" style={{ animationDelay: `${Math.min(index, 11) * 60}ms` }}>
                 {src ? (
+                  <ViewTransition name={`product-${product.handle}`}>
                   <Image
                     src={src}
                     alt={product.title}
@@ -65,6 +67,7 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
                     loading={index < 3 ? "eager" : "lazy"}
                     className="aspect-[5/4] w-full bg-black object-contain transition-transform duration-500 hover:scale-[1.03]"
                   />
+                  </ViewTransition>
                 ) : (
                   <div className="aspect-square w-full bg-black" />
                 )}

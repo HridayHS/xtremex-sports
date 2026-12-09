@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import Image from "next/image";
+import { ViewTransition } from "react";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { type ReactNode, Suspense } from "react";
 
@@ -100,6 +101,7 @@ function ProductMediaArea({
   return (
     <div className="lg:sticky lg:top-0 lg:col-span-6 lg:flex lg:h-screen lg:items-center lg:justify-center">
       {customImage ? (
+        <ViewTransition name={`product-${product.handle}`}>
         <Image
           src={customImage}
           alt={product.title}
@@ -107,8 +109,9 @@ function ProductMediaArea({
           height={1200}
           sizes="100vw"
           loading="eager"
-          className="rise-in aspect-square w-full bg-black object-contain p-8 lg:aspect-auto lg:max-h-[82vh] lg:w-auto lg:max-w-full lg:p-0"
+          className="aspect-square w-full bg-black object-contain p-8 lg:aspect-auto lg:max-h-[82vh] lg:w-auto lg:max-w-full lg:p-0"
         />
+        </ViewTransition>
       ) : (
         <div className="aspect-square w-full bg-black" />
       )}
