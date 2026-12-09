@@ -1,7 +1,7 @@
 import { cn } from "cn";
+import { MinusIcon, PlusIcon } from "lucide-react";
 import Image from "next/image";
 import { ViewTransition } from "react";
-import { MinusIcon, PlusIcon } from "lucide-react";
 import { type ReactNode, Suspense } from "react";
 
 import { BundleRelationships } from "@/components/product-detail/bundle-components";
@@ -46,11 +46,9 @@ import type { ProductDetails, ProductVariant } from "@/lib/product/types";
 
 export function ProductDetailSection({
   product,
-  selectedOptionsPromise,
   variantPromise,
 }: {
   product: ProductDetails;
-  selectedOptionsPromise: Promise<SelectedOptions>;
   variantPromise: Promise<ProductVariant | undefined>;
 }) {
   return (
@@ -82,11 +80,32 @@ export function ProductDetailSection({
           { name: product.title, path: `/products/${product.handle}` },
         ]}
       />
-      <div className="grid gap-10 lg:grid-cols-10 lg:items-start lg:gap-5">
-        <ProductMediaArea product={product} selectedOptionsPromise={selectedOptionsPromise} />
-        <ProductInfoArea product={product} variantPromise={variantPromise} />
-      </div>
+      <ProductInfoArea product={product} variantPromise={variantPromise} />
     </>
+  );
+}
+
+export function ProductMediaShell({ handle }: { handle: string }) {
+  const customImage = CUSTOM_IMAGES[handle];
+  return (
+    <div className="lg:sticky lg:top-0 lg:col-span-7 lg:flex lg:h-screen lg:items-center lg:justify-center">
+      {customImage ? (
+        <ViewTransition name={`product-${handle}`} share="morph" default="none">
+          <div className="relative aspect-[5/4] w-full bg-black lg:max-w-[calc(82vh*5/4)]">
+            <Image
+              src={customImage}
+              alt=""
+              fill
+              sizes="100vw"
+              loading="eager"
+              className="object-contain"
+            />
+          </div>
+        </ViewTransition>
+      ) : (
+        <div className="aspect-[5/4] w-full bg-black lg:max-w-[calc(82vh*5/4)]" />
+      )}
+    </div>
   );
 }
 
@@ -97,26 +116,6 @@ function ProductMediaArea({
   product: ProductDetails;
   selectedOptionsPromise: Promise<SelectedOptions>;
 }) {
-  const customImage = CUSTOM_IMAGES[product.handle];
-  return (
-    <div className="lg:sticky lg:top-0 lg:col-span-7 lg:flex lg:h-screen lg:items-center lg:justify-center">
-      {customImage ? (
-        <ViewTransition name={`product-${product.handle}`}>
-        <Image
-          src={customImage}
-          alt={product.title}
-          width={1200}
-          height={1200}
-          sizes="100vw"
-          loading="eager"
-          className="aspect-square w-full bg-black object-contain p-8 lg:aspect-auto lg:max-h-[82vh] lg:w-auto lg:max-w-full lg:p-0"
-        />
-        </ViewTransition>
-      ) : (
-        <div className="aspect-square w-full bg-black" />
-      )}
-    </div>
-  );
   if (!hasColorImagePartitioning(product.options)) {
     return (
       <ProductMedia
@@ -197,13 +196,15 @@ function ProductInfoArea({
   const allInStock = product.defaultVariant?.availableForSale ?? product.availableForSale;
   const hasOptions = options.some((option) => option.values.length > 1);
   return (
-    <div className="rise-in grid gap-8 lg:sticky lg:top-20 lg:col-span-3">
+    <div className="grid gap-8 lg:sticky lg:top-20 lg:col-span-3">
       <div
         className="grid data-[uniform-price=true]:gap-10"
         data-uniform-price={product.hasUniformPricing}
       >
         <div data-slot="product-info-header" className="flex items-start justify-between gap-6">
-          <h1 className="text-foreground max-w-[55%] text-sm font-semibold uppercase leading-6 tracking-wider">{product.title}</h1>
+          <h1 className="text-foreground max-w-[55%] text-sm font-semibold uppercase leading-6 tracking-wider">
+            {product.title}
+          </h1>
           {product.hasUniformPricing ? (
             <ProductPrice
               amount={product.priceRange.minVariantPrice.amount}
@@ -449,7 +450,7 @@ export function ProductDetailSkeleton() {
   return (
     <div aria-busy="true" className="grid gap-10 lg:grid-cols-10 lg:items-start lg:gap-5">
       <div className="aspect-square bg-black lg:sticky lg:top-0 lg:col-span-7 lg:aspect-auto lg:h-screen" />
-      <div className="rise-in grid gap-8 lg:sticky lg:top-20 lg:col-span-3">
+      <div className="grid gap-8 lg:sticky lg:top-20 lg:col-span-3">
         <div className="grid gap-10">
           <div>
             <Skeleton className="h-5 w-3/4 rounded-none" />
@@ -472,7 +473,9 @@ export function ProductDetailSkeleton() {
                 {shopConfig.pdp.quantityPicker.isEnabled ? <QuantityPickerFallback /> : null}
                 <Skeleton className="h-12 min-w-40 flex-1 rounded-none" />
               </div>
-              {shopConfig.pdp.buyWithShop.isEnabled ? <Skeleton className="h-12 w-full rounded-none" /> : null}
+              {shopConfig.pdp.buyWithShop.isEnabled ? (
+                <Skeleton className="h-12 w-full rounded-none" />
+              ) : null}
             </div>
           </div>
         </div>

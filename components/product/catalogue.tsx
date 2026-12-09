@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { useEffect, ViewTransition } from "react";
+import { ViewTransition } from "react";
 
 import { Link } from "@/components/ui/link";
 import { CUSTOM_IMAGES } from "@/lib/custom-images";
@@ -25,7 +25,6 @@ const BELT_HANDLES = new Set([
   "void-lightning-dominion",
 ]);
 
-
 function categoryOf(product: CatalogueProduct): Exclude<Tab, "ALL"> | null {
   if (BELT_HANDLES.has(product.handle)) return "BELTS";
   const text = `${product.handle} ${product.title}`.toLowerCase();
@@ -34,17 +33,11 @@ function categoryOf(product: CatalogueProduct): Exclude<Tab, "ALL"> | null {
   return null;
 }
 
-let hasAnimated = false;
-
 export function Catalogue({ products }: { products: CatalogueProduct[] }) {
-  const animate = !hasAnimated;
-  useEffect(() => {
-    hasAnimated = true;
-  }, []);
   const params = useSearchParams();
   const requested = params.get("tab");
   const tab: Tab = TABS.includes(requested as Tab) ? (requested as Tab) : "ALL";
-  const order: Record<string, number> = { BELTS: 0, GUARDS: 1, GLOVES: 2 };
+  const order: Record<string, number> = { BELTS: 0, GLOVES: 2, GUARDS: 1 };
   const visible = products
     .filter(
       (product) => categoryOf(product) !== null && (tab === "ALL" || categoryOf(product) === tab),
@@ -61,21 +54,26 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
           {visible.map((product, index) => {
             const src = CUSTOM_IMAGES[product.handle];
             return (
-              <Link key={`${tab}-${product.id}`} href={`/products/${product.handle}`} prefetch={true} className={`${animate ? "rise-in " : ""}grid gap-3`} style={{ animationDelay: `${Math.min(index, 11) * 60}ms` }}>
+              <Link
+                key={`${tab}-${product.id}`}
+                href={`/products/${product.handle}`}
+                className="grid gap-3"
+              >
                 {src ? (
-                  <ViewTransition name={`product-${product.handle}`}>
-                  <Image
-                    src={src}
-                    alt={product.title}
-                    width={1200}
-                    height={1200}
-                    sizes="100vw"
-                    loading={index < 3 ? "eager" : "lazy"}
-                    className="aspect-[5/4] w-full bg-black object-contain transition-transform duration-500 hover:scale-[1.03]"
-                  />
+                  <ViewTransition name={`product-${product.handle}`} share="morph" default="none">
+                    <div className="relative aspect-[5/4] w-full bg-black">
+                      <Image
+                        src={src}
+                        alt={product.title}
+                        fill
+                        sizes="100vw"
+                        loading={index < 3 ? "eager" : "lazy"}
+                        className="object-contain"
+                      />
+                    </div>
                   </ViewTransition>
                 ) : (
-                  <div className="aspect-square w-full bg-black" />
+                  <div className="aspect-[5/4] w-full bg-black" />
                 )}
               </Link>
             );

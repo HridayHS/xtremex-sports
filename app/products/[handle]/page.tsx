@@ -6,6 +6,7 @@ import { ProductViewedTracker } from "@/components/analytics/trackers";
 import {
   ProductDetailSection,
   ProductDetailSkeleton,
+  ProductMediaShell,
 } from "@/components/product-detail/product-detail-section";
 import { RecentlyViewedRecorder } from "@/components/product-detail/recently-viewed";
 import { RelatedProductsSection } from "@/components/product/related-products-section";
@@ -92,14 +93,21 @@ export async function generateMetadata({
   return buildProductMetadata(handle, (await searchParams) ?? {});
 }
 
-export default function ProductPage({ params, searchParams }: PageProps<"/products/[handle]">) {
+export default async function ProductPage({
+  params,
+  searchParams,
+}: PageProps<"/products/[handle]">) {
+  const { handle } = await params;
   return (
     <Page className="pt-0">
       <Container className="bg-background">
         <Sections>
-          <Suspense fallback={<ProductDetailSkeleton />}>
-            <ProductPageContent params={params} searchParams={searchParams} />
-          </Suspense>
+          <div className="grid gap-10 lg:grid-cols-10 lg:items-start lg:gap-5">
+            <ProductMediaShell handle={handle} />
+            <Suspense fallback={<ProductDetailSkeleton />}>
+              <ProductPageContent params={params} searchParams={searchParams} />
+            </Suspense>
+          </div>
         </Sections>
       </Container>
     </Page>
@@ -117,13 +125,6 @@ async function ProductPageContent({
   });
   if (!product) notFound();
 
-  // Keep selection separate from the variant query so the static shell stays coherent and the picker never waits on Shopify.
-  const selectedOptionsPromise: Promise<SelectedOptions> = searchParams.then(
-    (resolvedSearchParams) => ({
-      ...defaultSelectedOptions(product),
-      ...parseSelectedOptions(product.options, resolvedSearchParams ?? {}),
-    }),
-  );
   const variantPromise: Promise<ProductVariant | undefined> = searchParams.then(
     async (resolvedSearchParams) => {
       const urlOptions = parseSelectedOptions(product.options, resolvedSearchParams ?? {});
@@ -166,11 +167,7 @@ async function ProductPageContent({
           title: product.title,
         }}
       />
-      <ProductDetailSection
-        product={product}
-        selectedOptionsPromise={selectedOptionsPromise}
-        variantPromise={variantPromise}
-      />
+      <ProductDetailSection product={product} variantPromise={variantPromise} />
       {shopConfig.pdp.relatedProducts.isEnabled ? (
         <RelatedProductsSection handle={handle} limit={4} productId={product.id} />
       ) : null}
