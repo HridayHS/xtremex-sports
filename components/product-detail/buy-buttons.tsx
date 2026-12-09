@@ -70,23 +70,37 @@ export function BuyButtons({
       <div className="flex flex-row-reverse gap-2.5">
         <CartLineForm
           lineId={cartLine.id}
-          className="flex h-12 min-w-40 flex-1 items-stretch bg-foreground text-background"
+          className="animate-roll-in flex h-12 min-w-40 flex-1 items-stretch overflow-hidden bg-foreground font-mono text-background"
         >
           {(lineRegister) => (
             <>
-              <button
-                {...lineRegister("remove")}
-                type="submit"
-                aria-label="Remove from cart"
-                className="flex w-12 cursor-pointer items-center justify-center"
-              >
-                <Trash2Icon className="size-4" />
-              </button>
+              {cartLine.quantity > 1 ? (
+                <button
+                  {...lineRegister("decrease")}
+                  type="submit"
+                  aria-label="Remove one"
+                  className="flex w-12 cursor-pointer items-center justify-center"
+                >
+                  <MinusIcon className="size-4" />
+                </button>
+              ) : (
+                <button
+                  {...lineRegister("remove")}
+                  type="submit"
+                  aria-label="Remove from cart"
+                  className="flex w-12 cursor-pointer items-center justify-center"
+                >
+                  <Trash2Icon className="size-4" />
+                </button>
+              )}
               <span
                 aria-live="polite"
                 className="flex flex-1 items-center justify-center text-xs uppercase tracking-[0.15em]"
               >
-                {cartLine.quantity} in cart
+                <span key={cartLine.quantity} className="animate-roll-in inline-block">
+                  {cartLine.quantity}
+                </span>
+                &nbsp;in cart
               </span>
               <button
                 {...lineRegister("increase")}
