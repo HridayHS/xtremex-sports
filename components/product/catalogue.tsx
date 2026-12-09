@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { ViewTransition } from "react";
+import { useEffect, ViewTransition } from "react";
 
 import { Link } from "@/components/ui/link";
 import { CUSTOM_IMAGES } from "@/lib/custom-images";
@@ -34,7 +34,13 @@ function categoryOf(product: CatalogueProduct): Exclude<Tab, "ALL"> | null {
   return null;
 }
 
+let hasAnimated = false;
+
 export function Catalogue({ products }: { products: CatalogueProduct[] }) {
+  const animate = !hasAnimated;
+  useEffect(() => {
+    hasAnimated = true;
+  }, []);
   const params = useSearchParams();
   const requested = params.get("tab");
   const tab: Tab = TABS.includes(requested as Tab) ? (requested as Tab) : "ALL";
@@ -55,7 +61,7 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
           {visible.map((product, index) => {
             const src = CUSTOM_IMAGES[product.handle];
             return (
-              <Link key={`${tab}-${product.id}`} href={`/products/${product.handle}`} className="rise-in grid gap-3" style={{ animationDelay: `${Math.min(index, 11) * 60}ms` }}>
+              <Link key={`${tab}-${product.id}`} href={`/products/${product.handle}`} prefetch={true} className={`${animate ? "rise-in " : ""}grid gap-3`} style={{ animationDelay: `${Math.min(index, 11) * 60}ms` }}>
                 {src ? (
                   <ViewTransition name={`product-${product.handle}`}>
                   <Image
