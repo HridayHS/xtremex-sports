@@ -54,7 +54,7 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
           {visible.map((product, index) => {
             const src = CUSTOM_IMAGES[product.handle];
             return (
-              <Link key={product.id} href={`/products/${product.handle}`} className="grid gap-3">
+              <Link key={`${tab}-${product.id}`} href={`/products/${product.handle}`} className="rise-in grid gap-3" style={{ animationDelay: `${Math.min(index, 11) * 60}ms` }}>
                 {src ? (
                   <Image
                     src={src}
