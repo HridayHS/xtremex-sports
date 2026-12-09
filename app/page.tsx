@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       url: "/",
     }),
-    title: `${title} | ${shopConfig.site.name}`,
+    title: { absolute: title },
   };
 }
 
