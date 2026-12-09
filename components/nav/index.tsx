@@ -18,7 +18,7 @@ export function Nav() {
     >
       <Container className="relative flex min-h-16 flex-wrap items-center gap-2.5 md:h-16 md:flex-nowrap md:gap-5">
         <Link
-          className="absolute left-1/2 flex -translate-x-1/2 items-center shrink-0"
+          className="absolute left-1/2 top-5 flex -translate-x-1/2 md:top-1/2 md:-translate-y-1/2 items-center shrink-0"
           href="/"
           aria-label="XTREMEX Sports"
         >
