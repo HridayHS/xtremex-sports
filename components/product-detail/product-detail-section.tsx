@@ -6,7 +6,6 @@ import { type ReactNode, Suspense } from "react";
 
 import { BundleRelationships } from "@/components/product-detail/bundle-components";
 import { BuyButtons, PurchaseOptions } from "@/components/product-detail/buy-buttons";
-import { BuyWithShopLogo } from "@/components/product-detail/buy-with-shop-logo";
 import { ComplementaryProducts } from "@/components/product-detail/complementary-products";
 import { GiftCardPurchaseForm } from "@/components/product-detail/gift-card-purchase-form";
 import { ProductOpenGraph } from "@/components/product-detail/open-graph";
@@ -440,7 +439,7 @@ function BuyButtonsFallback({
             !allInStock && "invisible",
           )}
         >
-          <BuyWithShopLogo aria-hidden="true" className="h-auto w-24.5" />
+          <span className="text-sm font-medium uppercase tracking-[0.15em]">Buy Now</span>
         </div>
       ) : null}
     </div>

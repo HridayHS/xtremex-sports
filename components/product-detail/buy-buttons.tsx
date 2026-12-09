@@ -13,8 +13,6 @@ import { getProductPurchaseOptions } from "@/lib/product";
 import { useProductForm } from "@/lib/product/client";
 import type { ProductFormVariant, SellingPlanAllocation } from "@/lib/product/types";
 
-import { BuyWithShopLogo } from "./buy-with-shop-logo";
-
 interface BuyButtonsProps {
   availableForSale?: boolean;
   buyWithShop?: boolean;
@@ -149,7 +147,7 @@ export function BuyButtons({
         <a
           aria-busy={isBuyingNow || undefined}
           aria-disabled={buyNowUrl ? undefined : true}
-          aria-label="Buy with Shop Pay"
+          aria-label="Buy now"
           className={cn(
             "flex h-12 flex-1 cursor-pointer items-center justify-center rounded-none border border-border bg-transparent px-4 text-foreground transition-colors hover:border-foreground aria-busy:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[selection-unresolved=true]:aria-disabled:opacity-100",
             !availableForSale && "invisible",
@@ -168,10 +166,7 @@ export function BuyButtons({
           {isBuyingNow ? (
             <Loader2 className="size-4 animate-spin" />
           ) : (
-            <>
-              <span className="sr-only">Buy with</span>
-              <BuyWithShopLogo aria-hidden="true" className="h-auto w-24.5" />
-            </>
+            <span className="text-sm font-medium uppercase tracking-[0.15em]">Buy Now</span>
           )}
         </a>
       ) : null}
