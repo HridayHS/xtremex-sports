@@ -67,10 +67,10 @@ export function BuyButtons({
   };
   if (cartLine && cartLine.quantity > 0) {
     return (
-      <div className="flex flex-row-reverse gap-2.5">
+      <div className="grid grid-cols-2 gap-2.5">
         <CartLineForm
           lineId={cartLine.id}
-          className="flex h-12 min-w-40 flex-1 items-stretch overflow-hidden bg-foreground font-mono text-background"
+          className="order-2 flex h-12 items-stretch overflow-hidden bg-foreground font-mono text-background"
         >
           {(lineRegister) => (
             <>
@@ -145,7 +145,7 @@ export function BuyButtons({
           onAddToCart?.();
         },
       })}
-      className="flex flex-row-reverse gap-2.5"
+      className="grid grid-cols-2 gap-2.5"
     >
       <PurchaseOptions
         disabled={pending || isSelectionUnresolved}
@@ -158,7 +158,7 @@ export function BuyButtons({
       <input type="hidden" name="sellingPlanId" value={selectedPlan?.sellingPlan.id ?? ""} />
       <input type="hidden" {...register("merchandiseId", {})} />
       <input type="hidden" {...register("quantity", { value: quantity })} />
-      <div className="flex min-w-0 flex-1 basis-0 flex-wrap gap-2.5">
+      <div className="order-2 flex min-w-0 flex-wrap gap-2.5">
         {quantityPicker ? (
           <div
             aria-label="Item quantity"
