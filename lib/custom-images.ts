@@ -7,6 +7,7 @@ export const CUSTOM_IMAGES: Record<string, string> = {
   "void-lightning-dominion": "/images/belts/void.png",
   "defender-shin-instep-guard": "/images/products/defender-shin-instep-guard.png",
   "defender-boxing-gloves-xbg-300-x-series": "/images/products/defender-boxing-gloves-xbg-300-x-series.png",
+  "skull-boxing-gloves": "/images/products/skull-boxing-gloves.png",
   "skull-shin-instep-guard": "/images/products/skull-shin-instep-guard.png",
   "x-series-boxing-gloves-black": "/images/products/x-series-boxing-gloves-black.png",
   "x-series-boxing-gloves-blue": "/images/products/x-series-boxing-gloves-blue.png",
