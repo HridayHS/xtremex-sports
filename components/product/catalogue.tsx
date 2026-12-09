@@ -24,6 +24,7 @@ const CUSTOM_IMAGES: Record<string, string> = {
 };
 
 function categoryOf(product: CatalogueProduct): Exclude<Tab, "ALL"> | null {
+  if (product.handle in CUSTOM_IMAGES) return "BELTS";
   const text = `${product.handle} ${product.title}`.toLowerCase();
   if (text.includes("belt")) return "BELTS";
   if (text.includes("guard")) return "GUARDS";
@@ -37,7 +38,9 @@ function shortName(title: string): string {
 
 export function Catalogue({ products }: { products: CatalogueProduct[] }) {
   const [tab, setTab] = useState<Tab>("ALL");
-  const visible = products.filter((product) => tab === "ALL" || categoryOf(product) === tab);
+  const visible = products.filter(
+    (product) => categoryOf(product) !== null && (tab === "ALL" || categoryOf(product) === tab),
+  );
   return (
     <div className="grid gap-10">
       <div className="flex items-center justify-center gap-8">

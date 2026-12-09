@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function CatalogueContent() {
-  const { products } = await getSearchIndexProducts({ limit: 50 });
+  const { products } = await getSearchIndexProducts({ limit: 250 });
   return (
     <Catalogue
       products={products.map((product) => ({
