@@ -97,7 +97,7 @@ export function BuyButtons({
               )}
               <span
                 aria-live="polite"
-                className="flex flex-1 items-center justify-center text-xs uppercase tracking-[0.15em]"
+                className="flex flex-1 items-center justify-center text-xs font-medium uppercase tracking-[0.15em]"
               >
                 <span key={cartLine.quantity} className="animate-roll-in inline-block">
                   {cartLine.quantity}
