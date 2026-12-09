@@ -194,13 +194,13 @@ function ProductInfoArea({
   const allInStock = product.defaultVariant?.availableForSale ?? product.availableForSale;
   const hasOptions = options.some((option) => option.values.length > 1);
   return (
-    <div className="grid gap-10 lg:sticky lg:top-20 lg:col-span-4">
+    <div className="rise-in grid gap-8 lg:sticky lg:top-20 lg:col-span-4">
       <div
         className="grid data-[uniform-price=true]:gap-10"
         data-uniform-price={product.hasUniformPricing}
       >
-        <div data-slot="product-info-header">
-          <h1 className="text-foreground text-3xl">{product.title}</h1>
+        <div data-slot="product-info-header" className="flex items-start justify-between gap-6">
+          <h1 className="text-foreground max-w-[55%] text-sm font-semibold uppercase leading-6 tracking-wider">{product.title}</h1>
           {product.hasUniformPricing ? (
             <ProductPrice
               amount={product.priceRange.minVariantPrice.amount}
@@ -458,7 +458,7 @@ export function ProductDetailSkeleton() {
           <div className="aspect-square w-full bg-accent" />
         </div>
       </div>
-      <div className="grid gap-10 lg:sticky lg:top-20 lg:col-span-4">
+      <div className="rise-in grid gap-8 lg:sticky lg:top-20 lg:col-span-4">
         <div className="grid gap-10">
           <div>
             <Skeleton className="h-9 w-3/4" />

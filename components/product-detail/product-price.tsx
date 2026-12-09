@@ -22,12 +22,12 @@ export function ProductPrice({
   const discountPercent = getDiscountPercent(amount, compareAtAmount);
   return (
     <div className={cn("flex items-center gap-2.5 flex-wrap", className)} {...props}>
-      <Price amount={amount} currencyCode={currencyCode} className="text-xl" />
+      <Price amount={amount} currencyCode={currencyCode} className="text-sm font-medium" />
       {markedDown && (
         <Price
           amount={compareAtAmount}
           currencyCode={currencyCode}
-          className="text-xl line-through text-foreground/35"
+          className="text-sm line-through text-foreground/35"
         />
       )}
       {discountPercent !== null ? <DiscountBadge percent={discountPercent} /> : null}

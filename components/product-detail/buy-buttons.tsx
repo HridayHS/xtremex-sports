@@ -140,7 +140,7 @@ export function BuyButtons({
             missingRequiredPlan ||
             pending
           }
-          className="h-12 min-w-40 flex-1 justify-center data-[selection-unresolved=true]:disabled:opacity-100"
+          className="h-12 min-w-40 flex-1 rounded-none uppercase tracking-[0.15em] text-xs justify-center data-[selection-unresolved=true]:disabled:opacity-100"
         >
           {getButtonText()}
         </Button>
@@ -151,7 +151,7 @@ export function BuyButtons({
           aria-disabled={buyNowUrl ? undefined : true}
           aria-label="Buy with Shop Pay"
           className={cn(
-            "flex h-12 w-full cursor-pointer items-center justify-center rounded-lg bg-shop px-4 text-white transition-colors hover:bg-shop/85 aria-busy:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[selection-unresolved=true]:aria-disabled:opacity-100",
+            "flex h-12 w-full cursor-pointer items-center justify-center rounded-none border border-border bg-transparent px-4 text-foreground transition-colors hover:border-foreground aria-busy:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[selection-unresolved=true]:aria-disabled:opacity-100",
             !availableForSale && "invisible",
           )}
           data-selection-unresolved={isSelectionUnresolved}

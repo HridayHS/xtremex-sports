@@ -46,7 +46,7 @@ export const shopConfig = {
       isEnabled: false,
     },
     quantityPicker: {
-      isEnabled: true,
+      isEnabled: false,
     },
     relatedProducts: {
       isEnabled: false,
