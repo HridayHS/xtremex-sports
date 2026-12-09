@@ -213,7 +213,7 @@ export function BuyButtons({
           aria-disabled={buyNowUrl ? undefined : true}
           aria-label="Buy now"
           className={cn(
-            "flex h-12 min-w-0 flex-1 basis-0 cursor-pointer items-center justify-center rounded-none border border-border bg-transparent px-4 text-foreground transition-colors hover:border-foreground aria-busy:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[selection-unresolved=true]:aria-disabled:opacity-100",
+            "flex h-12 min-w-0 flex-1 basis-0 cursor-pointer items-center justify-center rounded-none border border-border bg-transparent px-4 text-xs font-medium uppercase tracking-[0.15em] text-foreground transition-colors hover:border-foreground aria-busy:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[selection-unresolved=true]:aria-disabled:opacity-100",
             !availableForSale && "invisible",
           )}
           data-selection-unresolved={isSelectionUnresolved}
