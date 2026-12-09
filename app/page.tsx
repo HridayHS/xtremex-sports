@@ -43,13 +43,7 @@ export default function HomePage() {
     <Page className="pt-0">
       <Container className="py-4">
         <Suspense
-          fallback={
-            <div aria-busy="true" className="grid grid-cols-2 gap-5 lg:grid-cols-3">
-              {Array.from({ length: 6 }, (_, index) => (
-                <div key={index} className="aspect-square w-full animate-pulse bg-muted" />
-              ))}
-            </div>
-          }
+fallback={<div aria-busy="true" className="min-h-screen bg-black" />}
         >
           <CatalogueContent />
         </Suspense>
