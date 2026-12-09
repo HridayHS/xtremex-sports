@@ -107,7 +107,7 @@ function ProductMediaArea({
           height={1200}
           sizes="100vw"
           loading="eager"
-          className="aspect-square w-full bg-black object-contain"
+          className="aspect-square w-full bg-black object-contain p-10 lg:p-24"
         />
       ) : (
         <div className="aspect-square w-full bg-black" />
