@@ -70,7 +70,7 @@ export function BuyButtons({
       <div className="flex flex-row-reverse gap-2.5">
         <CartLineForm
           lineId={cartLine.id}
-          className="animate-roll-in flex h-12 min-w-40 flex-1 items-stretch overflow-hidden bg-foreground font-mono text-background"
+          className="flex h-12 min-w-40 flex-1 items-stretch overflow-hidden bg-foreground font-mono text-background"
         >
           {(lineRegister) => (
             <>
@@ -95,7 +95,7 @@ export function BuyButtons({
               )}
               <span
                 aria-live="polite"
-                className="flex flex-1 items-center justify-center text-xs uppercase tracking-[0.15em]"
+                className="flex flex-1 items-center justify-center text-xs uppercase"
               >
                 {`${cartLine.quantity} in cart`.split("").map((char, index) => (
                   <span
