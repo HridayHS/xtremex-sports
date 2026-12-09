@@ -1,0 +1,16 @@
+[core]
+	repositoryformatversion = 1
+	filemode = true
+	bare = false
+	logallrefupdates = true
+[extensions]
+	objectformat = sha256
+[user]
+	name = Hriday Sharma
+	email = hridaysharma42@gmail.com
+[remote "origin"]
+	url = git@github.com:HridayHS/xtremex-sports.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
