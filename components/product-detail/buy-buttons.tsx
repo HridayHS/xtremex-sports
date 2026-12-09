@@ -79,6 +79,7 @@ export function BuyButtons({
                   {...lineRegister("decrease")}
                   type="submit"
                   aria-label="Remove one"
+                  disabled={cartLine.id.startsWith("optimistic:")}
                   className="flex w-12 cursor-pointer items-center justify-center"
                 >
                   <MinusIcon className="size-4" />
@@ -88,6 +89,7 @@ export function BuyButtons({
                   {...lineRegister("remove")}
                   type="submit"
                   aria-label="Remove from cart"
+                  disabled={cartLine.id.startsWith("optimistic:")}
                   className="flex w-12 cursor-pointer items-center justify-center"
                 >
                   <Trash2Icon className="size-4" />
@@ -111,6 +113,7 @@ export function BuyButtons({
                 {...lineRegister("increase")}
                 type="submit"
                 aria-label="Add one more"
+                disabled={cartLine.id.startsWith("optimistic:")}
                 className="flex w-12 cursor-pointer items-center justify-center"
               >
                 <PlusIcon className="size-4" />
