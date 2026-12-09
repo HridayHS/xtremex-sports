@@ -12,7 +12,7 @@ function CategoriesInner() {
   const params = useSearchParams();
   const active = pathname === "/" ? (params.get("tab") ?? "BELTS") : null;
   return (
-    <div className="absolute left-1/2 flex -translate-x-1/2 items-center gap-4 md:gap-8">
+    <div className="order-3 flex w-full items-center justify-center gap-6 pb-3 md:absolute md:left-1/2 md:order-none md:w-auto md:-translate-x-1/2 md:gap-8 md:pb-0">
       {CATEGORIES.map((name) => (
         <Link
           key={name}

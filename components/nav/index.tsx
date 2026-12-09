@@ -19,7 +19,7 @@ export function Nav() {
       className="sticky top-0 z-30 w-full bg-background pt-[env(safe-area-inset-top,0px)] transition-shadow duration-250"
       id="nav-outer"
     >
-      <Container className="relative flex h-16 items-center gap-2.5 md:gap-5">
+      <Container className="relative flex min-h-16 flex-wrap items-center gap-2.5 md:h-16 md:flex-nowrap md:gap-5">
         <Link className="flex items-center shrink-0" href="/">
           <span className="text-base font-semibold leading-4 tracking-widest md:text-xl">
             {shopConfig.site.name}
