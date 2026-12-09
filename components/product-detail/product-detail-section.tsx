@@ -210,6 +210,7 @@ function ProductInfoArea({
               amount={product.priceRange.minVariantPrice.amount}
               currencyCode={product.priceRange.minVariantPrice.currencyCode}
               compareAtAmount={product.compareAtPriceRange?.minVariantPrice.amount}
+              className="flex-col items-end gap-1"
             />
           ) : null}
         </div>
