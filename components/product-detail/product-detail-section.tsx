@@ -427,14 +427,14 @@ function BuyButtonsFallback({
       ) : null}
       <div className="flex flex-wrap gap-2.5">
         {shopConfig.pdp.quantityPicker.isEnabled ? <QuantityPickerFallback /> : null}
-        <div className="flex h-12 min-w-40 flex-1 items-center justify-center rounded-lg bg-primary text-sm font-medium text-primary-foreground">
-          {showLabel ? (allInStock ? "Add to Cart" : "Out of Stock") : null}
+        <div className="flex h-12 min-w-40 flex-1 items-center justify-center rounded-none bg-primary text-xs font-medium uppercase tracking-[0.15em] text-primary-foreground">
+          {allInStock ? "Add to Cart" : "Out of Stock"}
         </div>
       </div>
       {shopConfig.pdp.buyWithShop.isEnabled && !selectedPlan && !variant?.requiresSellingPlan ? (
         <div
           className={cn(
-            "flex h-12 items-center justify-center rounded-lg bg-shop px-4 text-white",
+            "flex h-12 items-center justify-center rounded-none border border-border bg-transparent px-4 text-foreground",
             !allInStock && "invisible",
           )}
         >
