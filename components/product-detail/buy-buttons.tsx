@@ -97,10 +97,15 @@ export function BuyButtons({
                 aria-live="polite"
                 className="flex flex-1 items-center justify-center text-xs uppercase tracking-[0.15em]"
               >
-                <span key={cartLine.quantity} className="animate-roll-in inline-block">
-                  {cartLine.quantity}
-                </span>
-                &nbsp;in cart
+                {`${cartLine.quantity} in cart`.split("").map((char, index) => (
+                  <span
+                    key={`${cartLine.quantity}-${index}`}
+                    className="animate-char-grow"
+                    style={{ animationDelay: `${index * 25}ms` }}
+                  >
+                    {char === " " ? "\u00A0" : char}
+                  </span>
+                ))}
               </span>
               <button
                 {...lineRegister("increase")}
