@@ -7,6 +7,7 @@ import { shopConfig } from "@/lib/config";
 
 import { NavAccount, NavAccountFallback } from "./account";
 import { CartIcon, CartIconFallback } from "./cart";
+import { NavCategories } from "./categories";
 import { SearchModal } from "./search-modal";
 
 export function Nav() {
@@ -16,11 +17,13 @@ export function Nav() {
       id="nav-outer"
     >
       <Container className="relative flex h-16 items-center gap-2.5 md:gap-5">
-        <Link className="absolute left-1/2 flex -translate-x-1/2 items-center shrink-0" href="/">
-          <span className="text-xl font-semibold leading-4 tracking-widest">
+        <Link className="flex items-center shrink-0" href="/">
+          <span className="text-base font-semibold leading-4 tracking-widest md:text-xl">
             {shopConfig.site.name}
           </span>
         </Link>
+
+        <NavCategories />
 
         <div className="flex items-center gap-5 ml-auto">
           {shopConfig.search.isEnabled && (

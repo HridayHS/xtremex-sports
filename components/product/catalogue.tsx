@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import { Link } from "@/components/ui/link";
 
@@ -52,7 +52,9 @@ function categoryOf(product: CatalogueProduct): Exclude<Tab, "ALL"> | null {
 }
 
 export function Catalogue({ products }: { products: CatalogueProduct[] }) {
-  const [tab, setTab] = useState<Tab>("BELTS");
+  const params = useSearchParams();
+  const requested = params.get("tab");
+  const tab: Tab = TABS.includes(requested as Tab) ? (requested as Tab) : "BELTS";
   const order: Record<string, number> = { BELTS: 0, GUARDS: 1, GLOVES: 2 };
   const visible = products
     .filter(
@@ -61,22 +63,6 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
     .sort((a, b) => (order[categoryOf(a) ?? ""] ?? 9) - (order[categoryOf(b) ?? ""] ?? 9));
   return (
     <div className="grid gap-6">
-      <div className="flex items-center justify-center gap-8">
-        {TABS.map((name) => (
-          <button
-            key={name}
-            type="button"
-            onClick={() => setTab(name)}
-            className={
-              tab === name
-                ? "cursor-pointer text-sm font-semibold tracking-widest text-foreground"
-                : "cursor-pointer text-sm tracking-widest text-muted-foreground transition-colors hover:text-foreground"
-            }
-          >
-            {name}
-          </button>
-        ))}
-      </div>
       {visible.length === 0 ? (
         <p className="py-20 text-center text-sm tracking-widest text-muted-foreground">
           NOTHING HERE YET
