@@ -64,7 +64,7 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
     )
     .sort((a, b) => (order[categoryOf(a) ?? ""] ?? 9) - (order[categoryOf(b) ?? ""] ?? 9));
   return (
-    <div className="grid gap-10">
+    <div className="grid gap-6">
       <div className="flex items-center justify-center gap-8">
         {TABS.map((name) => (
           <button
@@ -99,12 +99,12 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
                     height={1200}
                     sizes="100vw"
                     loading={index < 3 ? "eager" : "lazy"}
-                    className="aspect-square w-full bg-black object-contain"
+                    className="aspect-[5/4] w-full bg-black object-contain transition-transform duration-500 hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="aspect-square w-full bg-black" />
                 )}
-                <span className="text-center text-sm font-semibold tracking-widest">
+                <span className="text-center text-xs font-medium tracking-[0.25em] text-muted-foreground">
                   {shortName(product.title)}
                 </span>
               </Link>

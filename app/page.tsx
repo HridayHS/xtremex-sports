@@ -41,7 +41,7 @@ async function CatalogueContent() {
 export default function HomePage() {
   return (
     <Page className="pt-0">
-      <Container className="py-10">
+      <Container className="py-4">
         <Suspense
           fallback={
             <div aria-busy="true" className="grid grid-cols-2 gap-5 lg:grid-cols-3">
