@@ -20,8 +20,12 @@ export function Nav() {
       id="nav-outer"
     >
       <Container className="relative flex min-h-16 flex-wrap items-center gap-2.5 md:h-16 md:flex-nowrap md:gap-5">
-        <Link className="flex items-center shrink-0" href="/">
-          <span className="text-base font-semibold leading-4 tracking-widest md:text-xl">
+        <Link className="flex items-center gap-2.5 shrink-0" href="/">
+          <span
+            aria-hidden="true"
+            className="inline-block h-6 aspect-[208/196] bg-current [mask-image:url(/xx-mark.png)] [mask-size:contain] [mask-repeat:no-repeat] [mask-position:center]"
+          />
+          <span className="text-sm font-medium leading-4 tracking-[0.3em]">
             {shopConfig.site.name}
           </span>
           <span
