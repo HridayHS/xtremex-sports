@@ -70,7 +70,7 @@ export function BuyButtons({
       <div className="grid grid-cols-2 gap-2.5">
         <CartLineForm
           lineId={cartLine.id}
-          className="order-2 flex h-12 items-stretch overflow-hidden bg-foreground font-mono text-background"
+          className="order-2 flex h-12 items-stretch overflow-hidden bg-foreground text-background"
         >
           {(lineRegister) => (
             <>
@@ -97,7 +97,7 @@ export function BuyButtons({
               )}
               <span
                 aria-live="polite"
-                className="flex flex-1 items-center justify-center text-xs uppercase"
+                className="flex flex-1 items-center justify-center text-xs uppercase tracking-[0.15em]"
               >
                 <span key={cartLine.quantity} className="animate-roll-in inline-block">
                   {cartLine.quantity}
