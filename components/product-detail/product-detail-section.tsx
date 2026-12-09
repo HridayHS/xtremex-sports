@@ -343,7 +343,7 @@ function BuyButtonsFallback({
 }) {
   const { plans, selectedPlan } = getProductPurchaseOptions(variant);
   return (
-    <div className="flex flex-row-reverse gap-2.5">
+    <div className="grid grid-cols-2 gap-2.5">
       {variant ? (
         <PurchaseOptions
           disabled
@@ -353,9 +353,9 @@ function BuyButtonsFallback({
           selectedPlan={selectedPlan}
         />
       ) : null}
-      <div className="flex flex-1 flex-wrap gap-2.5">
+      <div className="order-2 flex min-w-0 flex-wrap gap-2.5">
         {shopConfig.pdp.quantityPicker.isEnabled ? <QuantityPickerFallback /> : null}
-        <div className="flex h-12 min-w-40 flex-1 items-center justify-center rounded-none bg-primary text-xs font-medium uppercase tracking-[0.15em] text-primary-foreground">
+        <div className="flex h-12 min-w-0 flex-1 items-center justify-center rounded-none bg-primary text-xs font-medium uppercase tracking-[0.15em] text-primary-foreground">
           {allInStock ? "Add to Cart" : "Out of Stock"}
         </div>
       </div>
@@ -366,7 +366,7 @@ function BuyButtonsFallback({
             !allInStock && "invisible",
           )}
         >
-          <span className="text-sm font-medium uppercase tracking-[0.15em]">Buy Now</span>
+          <span className="text-xs font-medium uppercase tracking-[0.15em]">Buy Now</span>
         </div>
       ) : null}
     </div>
