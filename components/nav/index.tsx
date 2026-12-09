@@ -1,4 +1,5 @@
 import { PredictiveSearchProvider } from "@shopify/hydrogen/react";
+import { Instrument_Serif } from "next/font/google";
 import { Suspense } from "react";
 
 import { Container } from "@/components/ui/container";
@@ -10,6 +11,8 @@ import { CartIcon, CartIconFallback } from "./cart";
 import { NavCategories } from "./categories";
 import { SearchModal } from "./search-modal";
 
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic" });
+
 export function Nav() {
   return (
     <nav
@@ -20,6 +23,11 @@ export function Nav() {
         <Link className="flex items-center shrink-0" href="/">
           <span className="text-base font-semibold leading-4 tracking-widest md:text-xl">
             {shopConfig.site.name}
+          </span>
+          <span
+            className={`${serif.className} ml-2 text-sm leading-4 text-muted-foreground md:text-base`}
+          >
+            Sports
           </span>
         </Link>
 
