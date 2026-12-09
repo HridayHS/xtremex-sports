@@ -51,10 +51,6 @@ function categoryOf(product: CatalogueProduct): Exclude<Tab, "ALL"> | null {
   return null;
 }
 
-function shortName(title: string): string {
-  return (title.split(/\s+/)[0] ?? title).toUpperCase();
-}
-
 export function Catalogue({ products }: { products: CatalogueProduct[] }) {
   const [tab, setTab] = useState<Tab>("BELTS");
   const order: Record<string, number> = { BELTS: 0, GUARDS: 1, GLOVES: 2 };
@@ -104,9 +100,6 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
                 ) : (
                   <div className="aspect-square w-full bg-black" />
                 )}
-                <span className="text-center text-xs font-medium tracking-[0.25em] text-muted-foreground">
-                  {shortName(product.title)}
-                </span>
               </Link>
             );
           })}
