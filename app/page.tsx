@@ -9,7 +9,7 @@ import { getSearchIndexProducts } from "@/lib/product/server";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "Home";
+  const title = "XTREMEX Sports";
   const description = "XtremeX belts, guards and gloves. Direct products, nothing else.";
   return {
     alternates: buildAlternates({ pathname: "/" }),
