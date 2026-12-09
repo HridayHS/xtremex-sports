@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import Image from "next/image";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { type ReactNode, Suspense } from "react";
 
@@ -30,6 +31,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { shopConfig } from "@/lib/config";
+import { CUSTOM_IMAGES } from "@/lib/custom-images";
 import {
   getProductPurchaseOptions,
   getSelectedColorImage,
@@ -94,6 +96,24 @@ function ProductMediaArea({
   product: ProductDetails;
   selectedOptionsPromise: Promise<SelectedOptions>;
 }) {
+  const customImage = CUSTOM_IMAGES[product.handle];
+  return (
+    <div className="lg:col-span-6">
+      {customImage ? (
+        <Image
+          src={customImage}
+          alt={product.title}
+          width={1200}
+          height={1200}
+          sizes="100vw"
+          loading="eager"
+          className="aspect-square w-full bg-black object-contain"
+        />
+      ) : (
+        <div className="aspect-square w-full bg-black" />
+      )}
+    </div>
+  );
   if (!hasColorImagePartitioning(product.options)) {
     return (
       <ProductMedia

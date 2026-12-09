@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 
 import { Link } from "@/components/ui/link";
+import { CUSTOM_IMAGES } from "@/lib/custom-images";
 
 export interface CatalogueProduct {
   handle: string;
@@ -23,26 +24,6 @@ const BELT_HANDLES = new Set([
   "void-lightning-dominion",
 ]);
 
-const CUSTOM_IMAGES: Record<string, string> = {
-  "gamma-rage-unleashed": "/images/belts/gamma.png",
-  "inferno-blade-requiem": "/images/belts/inferno.png",
-  "solar-dragon-awakening": "/images/belts/solar.png",
-  "storm-dragon-ascension": "/images/belts/storm.png",
-  "void-lightning-dominion": "/images/belts/void.png",
-  "defender-shin-instep-guard": "/images/products/defender-shin-instep-guard.png",
-  "defender-boxing-gloves-xbg-300-x-series": "/images/products/defender-boxing-gloves-xbg-300-x-series.png",
-  "skull-shin-instep-guard": "/images/products/skull-shin-instep-guard.png",
-  "x-series-boxing-gloves-black": "/images/products/x-series-boxing-gloves-black.png",
-  "x-series-boxing-gloves-blue": "/images/products/x-series-boxing-gloves-blue.png",
-  "x-series-boxing-gloves-red": "/images/products/x-series-boxing-gloves-red.png",
-  "x-series-shin-instep-guard-black": "/images/products/x-series-shin-instep-guard-black.png",
-  "x-series-shin-instep-guard-blue": "/images/products/x-series-shin-instep-guard-blue.png",
-  "x-series-shin-instep-guard-red-1": "/images/products/x-series-shin-instep-guard-red-1.png",
-  "xtremex-powerlifting-13mm-lever-belt-black": "/images/products/xtremex-powerlifting-13mm-lever-belt-black.png",
-  "xtremex-powerlifting-13mm-lever-belt-green-reaper": "/images/products/xtremex-powerlifting-13mm-lever-belt-green-reaper.png",
-  "xtremex-powerlifting-13mm-lever-belt-iron-skull": "/images/products/xtremex-powerlifting-13mm-lever-belt-iron-skull.png",
-  "xtremex-thunder-shin-instep-guard": "/images/products/xtremex-thunder-shin-instep-guard.png",
-};
 
 function categoryOf(product: CatalogueProduct): Exclude<Tab, "ALL"> | null {
   if (BELT_HANDLES.has(product.handle)) return "BELTS";
@@ -71,7 +52,7 @@ export function Catalogue({ products }: { products: CatalogueProduct[] }) {
       ) : (
         <div className="grid grid-cols-2 gap-x-2 gap-y-10 lg:grid-cols-4">
           {visible.map((product, index) => {
-            const src = CUSTOM_IMAGES[product.handle] ?? product.image;
+            const src = CUSTOM_IMAGES[product.handle];
             return (
               <Link key={product.id} href={`/products/${product.handle}`} className="grid gap-3">
                 {src ? (
